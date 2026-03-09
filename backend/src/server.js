@@ -8,22 +8,17 @@ dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 5000;
-
+app.use(
+  cors({
+    origin: "https://mern-2-aoq7.onrender.com",
+  })
+);
 // Middleware
 const allowedOrigins = [
   'http://localhost:5173', // Vite default local port
   process.env.FRONTEND_URL // Will be added in Render environment
 ];
-app.use(cors({
-  origin: function (origin, callback) {
-    if (!origin || allowedOrigins.includes(origin)) {
-      callback(null, true);
-    } else {
-      callback(new Error('Not allowed by CORS'));
-    }
-  },
-  credentials: true,
-}));
+
 app.use(express.json());
 
 // Main Root Route
